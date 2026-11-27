@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAMPCRAFT | Camping Gear</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#home" class="logo">CAMPCRAFT<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">หน้าแรก</a>
+            <a href="#products">สินค้า</a>
+            <a href="#categories">หมวดหมู่</a>
+            <a href="#about">เกี่ยวกับเรา</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="search-btn" aria-label="ค้นหา">⌕</button>
+
+            <button id="admin-open-btn" aria-label="ระบบแอดมิน">⚙</button>
+
+            <button id="cart-btn" aria-label="ตะกร้าสินค้า">
+                ♧ <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">YOUR NEXT ADVENTURE STARTS HERE</span>
+
+            <h1>FIND YOUR<br><span>WILD.</span></h1>
+
+            <p>
+                ออกเดินทางไปค้นพบธรรมชาติ
+                พร้อมอุปกรณ์แคมป์ปิ้งที่พร้อมให้คุณลุยทุกเส้นทาง
+            </p>
+
+            <a href="#products" class="btn-primary">
+                เลือกซื้อสินค้า →
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+                <h2>เลือกอุปกรณ์สำหรับการเดินทาง</h2>
+            </div>
+        </div>
+
+        <div class="category-list">
+
+            <a href="#products" class="category-item" data-category="tent">
+                <span>⛺</span>
+                <h3>เต็นท์</h3>
+            </a>
+
+            <a href="#products" class="category-item" data-category="bag">
+                <span>🎒</span>
+                <h3>กระเป๋า</h3>
+            </a>
+
+            <a href="#products" class="category-item" data-category="light">
+                <span>🏮</span>
+                <h3>ไฟแคมป์</h3>
+            </a>
+
+            <a href="#products" class="category-item" data-category="cooking">
+                <span>🍳</span>
+                <h3>อุปกรณ์ทำอาหาร</h3>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OUR PRODUCTS</span>
+                <h2>อุปกรณ์แคมป์ปิ้ง</h2>
+            </div>
+
+            <div class="product-tools">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="ค้นหาสินค้า..."
+                >
+            </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <span class="eyebrow">ABOUT CAMPCRAFT</span>
+
+            <h2>ธรรมชาติรอให้คุณออกไปสัมผัส</h2>
+
+            <p>
+                เราคัดสรรอุปกรณ์แคมป์ปิ้งเพื่อให้ทุกการเดินทาง
+                มีความสะดวกสบาย ปลอดภัย และเต็มไปด้วยความทรงจำ
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h2>CAMPCRAFT.</h2>
+        <p>Gear up. Get out. Explore.</p>
+        <p>© 2026 CAMPCRAFT. All rights reserved.</p>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-panel" id="cart-panel">
+
+        <div class="cart-header">
+            <h2>ตะกร้าสินค้า</h2>
+            <button id="close-cart">✕</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            <p>ยอดรวม: <span id="cart-total">0</span> บาท</p>
+        </div>
+
+    </div>
+
+    <!-- Admin Login -->
+    <div class="admin-modal" id="admin-login-modal">
+        <div class="admin-modal-card login-card">
+            <button class="modal-close" id="close-admin-login" aria-label="ปิด">✕</button>
+            <span class="eyebrow">ADMIN ACCESS</span>
+            <h2>เข้าสู่ระบบแอดมิน</h2>
+            <form id="admin-login-form">
+                <input id="admin-password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
+                <p class="admin-error" id="admin-error"></p>
+                <button type="submit" class="admin-primary-btn">เข้าสู่ระบบ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-modal" id="admin-dashboard">
+        <div class="admin-modal-card admin-dashboard-card">
+            <div class="admin-dashboard-header">
+                <div>
+                    <span class="eyebrow">ADMIN DASHBOARD</span>
+                    <h2>จัดการสินค้า</h2>
+                </div>
+                <button class="modal-close" id="close-admin-dashboard" aria-label="ปิด">✕</button>
+            </div>
+
+            <form id="admin-product-form">
+                <input type="hidden" id="admin-product-id">
+                <div class="admin-form-grid">
+                    <input id="admin-product-name" type="text" placeholder="ชื่อสินค้า" required>
+                    <input id="admin-product-price" type="number" min="0" placeholder="ราคา" required>
+                    <select id="admin-product-category">
+                        <option value="tent">เต็นท์</option>
+                        <option value="bag">กระเป๋า</option>
+                        <option value="light">ไฟแคมป์</option>
+                        <option value="cooking">อุปกรณ์ทำอาหาร</option>
+                    </select>
+                    <input id="admin-product-image" type="url" placeholder="ลิงก์รูปภาพ">
+                    <label class="admin-upload-box" for="admin-product-file">
+                        อัปโหลดรูปจากเครื่อง
+                        <input id="admin-product-file" type="file" accept="image/*">
+                    </label>
+                    <div class="admin-image-preview-wrap">
+                        <img id="admin-image-preview" alt="ตัวอย่างรูปสินค้า">
+                    </div>
+                </div>
+                <button type="submit" class="admin-primary-btn" id="admin-save-btn">เพิ่มสินค้า</button>
+            </form>
+
+            <div class="admin-product-list" id="admin-product-list"></div>
+
+            <button class="admin-logout-btn" id="admin-logout-btn">ออกจากระบบ</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
